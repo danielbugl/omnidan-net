@@ -1,0 +1,299 @@
+:root {
+  --background: #14101f;
+  --text: #dcd2ee;
+  --muted: #b6abd0;
+  --border: #342f40;
+  --accent: #f7509e;
+  --link: #00b0f0;
+  --link-hover: #00e5ff;
+
+  color: var(--text);
+  background: var(--background);
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+@media (color-gamut: p3) {
+  :root {
+    --background: oklch(0.186 0.045 295);
+    --text: oklch(0.88 0.06 302);
+    --muted: oklch(0.763 0.09 299);
+    --border: oklch(0.32 0.05 299);
+    --accent: oklch(0.682 0.23 355.5);
+    --link: oklch(0.713 0.19 234);
+    --link-hover: oklch(0.837 0.172 208);
+  }
+}
+
+body {
+  max-width: 40rem;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+h1, h2 {
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75em;
+  white-space: nowrap;
+}
+
+h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ol p {
+  margin: 0;
+}
+
+small, time {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+small {
+  display: inline-block;
+}
+
+ul small {
+  margin-left: 0.25rem;
+}
+
+/* links: fade to a brighter color with a glow */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 0 1rem var(--glow);
+  transition: color 0.3s ease-out, --glow 0.3s ease-out;
+}
+
+a svg {
+  filter: drop-shadow(0 0 0.5rem var(--glow));
+}
+
+a:is(:hover, :focus-visible) {
+  color: var(--link-hover);
+  --glow: color-mix(in oklab, var(--link) 60%, transparent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+header img {
+  border-radius: 50%;
+}
+
+figure {
+  display: inline-block;
+  width: 200px;
+  margin: 0 1rem 1rem 0;
+  vertical-align: top;
+  font-size: 0.9em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+figure img {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: smaller;
+}
+
+/* timelines */
+ol {
+  list-style: none;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--border);
+}
+
+ol li::before {
+  content: "";
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0.5rem 0 0 calc(-1.875rem - 1px);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+ol li + li {
+  margin-top: 1.25rem;
+}
+
+/* skills and hobbies */
+ul {
+  display: grid;
+  gap: 1rem 2rem;
+  list-style: none;
+  padding: 0;
+  white-space: nowrap;
+}
+
+ul svg {
+  margin-right: 0.5rem;
+  vertical-align: -0.3em;
+  color: var(--accent);
+}
+
+aside ul {
+  grid-template-columns: repeat(2, max-content);
+}
+
+footer svg {
+  margin: 0 0.5rem 0 -0.25rem;
+}
+
+::selection {
+  color: var(--background);
+  background: var(--accent);
+}
+
+@media screen and (min-width: 60rem) {
+  body {
+    display: grid;
+    grid-template: auto auto 1fr / 1fr 2fr;
+    column-gap: 4rem;
+    max-width: none;
+    padding: 4rem 10vw;
+  }
+
+  main {
+    grid-area: 1 / 2 / span 3;
+  }
+
+  main > :first-child > h2 {
+    margin-top: 0;
+  }
+}
+
+/* print styles */
+@page {
+  size: A4;
+  margin: 14mm;
+
+  /* replaces the date and address that browsers add */
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: ""; }
+  @bottom-center { content: ""; }
+  @bottom-right { content: ""; }
+}
+
+@media print {
+  :root {
+    --background: white;
+    --text: #35294f;
+    --muted: #5f5379;
+    --border: #dfd9cf;
+    --accent: #c62578;
+    --link: #0070b0;
+    color-scheme: light;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  header, aside, footer {
+    float: left;
+    clear: left;
+    width: 36%;
+  }
+
+  main {
+    float: right;
+    width: 63%;
+  }
+
+  main > :first-child > h2 {
+    margin-top: 0;
+  }
+
+  li, figure {
+    break-inside: avoid;
+  }
+
+  header img {
+    width: 32mm;
+  }
+
+  figure {
+    width: 25mm;
+    margin: 0 14mm 0 0;
+  }
+
+  ol {
+    margin-block: 0;
+  }
+
+  li h3 {
+    display: inline;
+    margin-left: 0.5em;
+  }
+
+  h2 {
+    margin-block: 1.5rem 0.75rem;
+  }
+
+  ul {
+    row-gap: 0.5rem;
+  }
+
+  ol li + li {
+    margin-top: 0.9rem;
+  }
+
+  footer svg {
+    filter: none; /* keeps the icons sharp */
+    margin-left: 0; /* prevent page margin from cutting the icons off */
+  }
+
+  footer a {
+    display: block;
+  }
+
+  footer a::after {
+    content: attr(aria-label);
+  }
+
+  footer a[data-print]::after {
+    content: attr(data-print);
+  }
+
+  li svg, footer svg {
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: -0.4em;
+  }
+
+  h1 span {
+    display: none;
+  }
+}
