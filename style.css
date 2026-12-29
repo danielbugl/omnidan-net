@@ -164,6 +164,32 @@ footer svg {
   margin: 0 0.5rem 0 -0.25rem;
 }
 
+/* about page */
+main ul {
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  white-space: normal;
+}
+
+main ul ::marker {
+  color: var(--accent);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
 ::selection {
   color: var(--background);
   background: var(--accent);
@@ -293,7 +319,7 @@ footer svg {
     vertical-align: -0.4em;
   }
 
-  h1 span {
+  h1 span, aside p, header p:last-child:has(a[href="/"]) {
     display: none;
   }
 }
